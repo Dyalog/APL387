@@ -22,7 +22,12 @@ jobs:
       - name: Install Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.12' 
+          python-version: '3.12'
+
+      - name: Strip types
+        run: |
+          pip install strip-hints
+          find . -type f -name '*.py' -print0 | xargs -0 -n1 -- strip-hints --inplace
 
       - name: Download FontForge
         run: |
