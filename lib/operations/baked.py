@@ -1,18 +1,20 @@
 from ..model.operation import Operation, count
 from ..model.glyph import swap
-from typing import Callable, Iterable, final
+from typing import Callable, Generic, Iterable, TypeVar, final
 from tempfile import mkdtemp
 from os import path
 from itertools import chain, combinations
 from fontforge import font, glyph # type: ignore
 import fontforge # type: ignore
 
-def powerset[T](iterable: Iterable[T]) -> Iterable[Iterable[T]]:
+R = TypeVar('R')
+
+def powerset(iterable: Iterable[R]) -> Iterable[Iterable[R]]:
 	iterable = list(iterable)
 	return chain.from_iterable(combinations(iterable, r) for r in range(len(iterable) + 1))
 
 @final
-class BakedOp[R](Operation[dict[tuple[str, ...], R]]):
+class BakedOp(Operation[dict[tuple[str, ...], R]], Generic[R]):
 	"""
 	The `child` is executed once per subset of the set of all GSUB features in the font that pass the `filter`, each with an independent copy of the font where the features have been baked.
 	"""
@@ -45,7 +47,7 @@ class BakedOp[R](Operation[dict[tuple[str, ...], R]]):
 		for lookups in powerset(lookup for lookup in font.gsub_lookups if self.filter(font.getLookupInfo(lookup)[2][0][0])):
 			lookups = list(lookups)
 			subset = [font.getLookupInfo(lookup)[2][0][0] for lookup in lookups]
-			baked_path = path.join(dir, f'{count()}---{'-'.join(subset)}.sfd')
+			baked_path = path.join(dir, f'{count()}---{"-".join(subset)}.sfd')
 			font.save(baked_path)
 			font.save(original_path)
 			baked = fontforge.open(baked_path)

@@ -1,6 +1,6 @@
 from ..model.operation import Operation
 from ..model.glyph import Glyph
-from enum import StrEnum, auto
+from enum import Enum
 from typing import Iterable, final
 from fontforge import font # type: ignore
 import psMat # type: ignore
@@ -9,9 +9,9 @@ def scale_from_center(w: int, h: int, sx: float, sy: float | None = None) -> tup
 	sy = sy or sx
 	return (sx, 0, 0, sy, (w / 2) * (1 - sx), (h / 2) * (1 - sy))
 
-class MultiLayout(StrEnum):
-	DIAGONAL_3 = auto()
-	STACK = auto()
+class MultiLayout(str, Enum):
+	DIAGONAL_3 = 'diagonal_3'
+	STACK = 'stack'
 
 @final
 class MultiGlyphOp(Operation[None]):
@@ -63,4 +63,4 @@ class MultiGlyphOp(Operation[None]):
 
 	@property
 	def name(self) -> str:
-		return f'multi_glyph<{str(self.layout)}: {self.target.name} <- [{';'.join(g.name for g in self.glyphs)}]{' (unlink)' if self.unlink else ''}>'
+		return f'multi_glyph<{str(self.layout)}: {self.target.name} <- [{";".join(g.name for g in self.glyphs)}]{" (unlink)" if self.unlink else ""}>'

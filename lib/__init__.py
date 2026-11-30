@@ -15,8 +15,10 @@ from .operations.unlink import UnlinkOp
 from .operations import query
 from . import html
 
-from typing import Callable, Iterable, Optional
+from typing import Callable, Iterable, Optional, TypeVar
 import fontforge # type: ignore
+
+R = TypeVar('R')
 
 __all__ = [
 	'operation',
@@ -52,7 +54,7 @@ delay = Operation.delay
 
 pure = Operation.pure
 
-def baked[R](child: Callable[[list[str]], Operation[R]], filter: Callable[[str], bool]) -> BakedOp[R]:
+def baked(child: Callable[[list[str]], Operation[R]], filter: Callable[[str], bool]) -> BakedOp[R]:
 	return BakedOp(child, filter)
 
 def bearings(left: Optional[int], right: Optional[int], filter: Callable[[fontforge.glyph], bool]) -> BearingsOp:
@@ -64,7 +66,7 @@ def export(file_path: str, extensions: list[str] | None = None) -> ExportOp:
 	else:
 		return ExportOp(file_path)
 
-def fork[R](*children: Operation[R]) -> ForkOp[R]:
+def fork(*children: Operation[R]) -> ForkOp[R]:
 	return ForkOp(*children)
 
 def kerning(pairs: Iterable[tuple[Glyph, Glyph, int]]) -> KerningOp:

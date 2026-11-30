@@ -19,16 +19,6 @@ jobs:
       - name: Clone repository
         uses: actions/checkout@v4
 
-      - name: Install Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-
-      - name: Strip types
-        run: |
-          pip install strip-hints
-          find . -type f -name '*.py' -print0 | xargs -0 -n1 -- strip-hints --inplace
-
       - name: Download FontForge
         run: |
           wget -O ff.AppImage https://github.com/fontforge/fontforge/releases/download/20251009/FontForge-2025-10-09-Linux-x86_64.AppImage

@@ -1,9 +1,14 @@
 from abc import ABC, abstractmethod
 from collections.abc import Generator
 from contextlib import AbstractContextManager, nullcontext
-from typing import Any, Callable, Iterable, final
+from typing import Any, Callable, Generic, Iterable, ParamSpec, TypeVar, final
 from fontforge import font # type: ignore
 import fontforge # type: ignore
+
+R = TypeVar('R', covariant=True)
+S = TypeVar('S', covariant=True)
+T = TypeVar('T', covariant=True)
+P = ParamSpec('P')
 
 _counter = 0
 
@@ -12,7 +17,7 @@ def count() -> int:
 	_counter += 1
 	return _counter
 
-class Operation[R](ABC):
+class Operation(ABC, Generic[R]):
 	called: bool
 
 	def __init__(self) -> None:
@@ -37,15 +42,15 @@ class Operation[R](ABC):
 
 	@final
 	@staticmethod
-	def pure[T](value: T) -> 'Operation[T]':
+	def pure(value: T) -> 'Operation[T]':
 		return Pure(value)
 
 	@final
-	def bind[S](self, func: Callable[[R], 'Operation[S]']) -> 'Operation[S]':
+	def bind(self, func: Callable[[R], 'Operation[S]']) -> 'Operation[S]':
 		return Bind(self, func)
 	
 	@final
-	def map[S](self, func: Callable[[R], S]) -> 'Operation[S]':
+	def map(self, func: Callable[[R], S]) -> 'Operation[S]':
 		return self.bind(lambda r: Operation.pure(func(r)))
 
 	@final
@@ -53,7 +58,7 @@ class Operation[R](ABC):
 		return self.map(lambda _: None)
 
 	@final
-	def and_then[S](self, next: 'Operation[S]') -> 'Operation[S]':
+	def and_then(self, next: 'Operation[S]') -> 'Operation[S]':
 		return self.bind(lambda _: next)
 
 	@final
@@ -63,31 +68,31 @@ class Operation[R](ABC):
 
 	@final
 	@staticmethod
-	def run[T](font: font, op: 'Operation[T]') -> T:
+	def run(font: font, op: 'Operation[T]') -> T:
 		return op.perform(font)
 
 	@final
 	@staticmethod
-	def with_[W, T](manager: Callable[[], AbstractContextManager[W]], func: Callable[[W], 'Operation[T]']) -> 'Operation[T]':
+	def with_(manager: Callable[[], AbstractContextManager[S]], func: Callable[[S], 'Operation[T]']) -> 'Operation[T]':
 		return With(manager, func)
 
 	@final
 	@staticmethod
-	def delay[T](func: Callable[[], 'Operation[T]']) -> 'Operation[T]':
+	def delay(func: Callable[[], 'Operation[T]']) -> 'Operation[T]':
 		return With(nullcontext, lambda _: func())
 
 	@final
 	@staticmethod
-	def annotation[**P, T](func: Callable[P, Generator['Operation[Any]', Any, T]]) -> Callable[P, 'Operation[T]']:
+	def annotation(func: Callable[P, Generator['Operation[Any]', Any, T]]) -> Callable[P, 'Operation[T]']:
 		def wrapper(*args: P.args, **kwargs: P.kwargs) -> 'Operation[T]':
 			return Generated(lambda: func(*args, **kwargs), func.__name__)
 		return wrapper
 
-type Op[R] = Generator[Operation[Any], Any, R]
-type Op_ = Op[None]
+Op = Generator[Operation[Any], Any, R]
+Op_ = Op[None]
 
 @final
-class Generated[R](Operation[R]):
+class Generated(Operation[R], Generic[R]):
 	make: Callable[[], Generator[Operation[Any], Any, R]]
 	func_name: str
 
@@ -118,7 +123,7 @@ class Generated[R](Operation[R]):
 		return f'generated<{self.func_name}>'
 
 @final
-class Pure[R](Operation[R]):
+class Pure(Operation[R], Generic[R]):
 	value: R
 
 	def __init__(self, value: R) -> None:
@@ -133,7 +138,7 @@ class Pure[R](Operation[R]):
 		return f'pure<{self.value}>'
 
 @final
-class Bind[R, S](Operation[S]):
+class Bind(Operation[S], Generic[R, S]):
 	op: Operation[R]
 	func: Callable[[R], Operation[S]]
 
@@ -164,10 +169,10 @@ class Ops(Operation[None]):
 
 	@property
 	def name(self) -> str:
-		return f'ops<{','.join(op.name for op in self.ops)}>'
+		return f'ops<{",".join(op.name for op in self.ops)}>'
 
 @final
-class With[T, R](Operation[R]):
+class With(Operation[R], Generic[T, R]):
 	manager: Callable[[], AbstractContextManager[T]]
 	func: Callable[[T], Operation[R]]
 

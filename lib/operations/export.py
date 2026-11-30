@@ -29,5 +29,5 @@ class ExportOp(Operation[None]):
 
 	@property
 	def name(self) -> str:
-		return f'export<{self.font_path},{';'.join(self.extensions)}>'
+		return f'export<{self.font_path},{";".join(self.extensions)}>'
 

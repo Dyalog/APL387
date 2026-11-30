@@ -7,7 +7,9 @@ from collections.abc import Generator
 from contextlib import AbstractContextManager
 from contextvars import ContextVar, Token
 from types import TracebackType
-from typing import Callable, final
+from typing import Callable, ParamSpec, final
+
+P = ParamSpec('P')
 
 into: ContextVar[list['Node']] = ContextVar('html-put-into')
 
@@ -78,7 +80,7 @@ class Text(Node):
 	def into(self) -> str:
 		return self.text
 
-def document[**P](func: Callable[P, Generator[Node | str]]) -> Callable[P, str]:
+def document(func: Callable[P, Generator[Node | str]]) -> Callable[P, str]:
 	def inner(*args: P.args, **kwargs: P.kwargs) -> str:
 		top: list[Node] = []
 		tok = into.set(top)

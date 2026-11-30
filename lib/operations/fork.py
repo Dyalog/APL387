@@ -1,12 +1,14 @@
 from ..model.operation import Operation, count
-from typing import Iterable, final
+from typing import Iterable, TypeVar, final
 from tempfile import mkdtemp
 from os import path
 from fontforge import font # type: ignore
 import fontforge # type: ignore
 
+R = TypeVar('R')
+
 @final
-class ForkOp[R](Operation[Iterable[R]]): # Really, we would want `ForkOp[*R](Operation[tuple[*R]])`, but then `children` can't be typed in any way other than `Operation[Any]` which is a bad idea.
+class ForkOp(Operation[Iterable[R]]): # Really, we would want `ForkOp[*R](Operation[tuple[*R]])`, but then `children` can't be typed in any way other than `Operation[Any]` which is a bad idea.
 	"""
 	Each of the `children` is executed on an independent copy of the font.
 	"""
