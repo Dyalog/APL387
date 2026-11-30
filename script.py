@@ -113,10 +113,10 @@ def monospace() -> Op_:
 
 @operation
 def proportional() -> Op_:
+	yield swap(lambda gl: glyph.ByName(gl.glyphname.strip('.propo')) if gl.glyphname.endswith('.propo') else None)
+	
 	yield bearings(50, 50, lambda g: not no_bearing(g.glyphname, g.unicode))
 	yield bearings(200, None, lambda g: g.unicode in [0x20, 0xa0])
-
-	yield swap(lambda gl: glyph.ByName(gl.glyphname.strip('.propo')) if gl.glyphname.endswith('.propo') else None)
 
 	with open(f'{path}/kerning.tsv') as file:
 		reader = csv.reader(file, delimiter='\t')
