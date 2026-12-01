@@ -53,6 +53,7 @@ class BakedOp(Operation[dict[tuple[str, ...], R]], Generic[R]):
 			baked = fontforge.open(baked_path)
 			for lookup in lookups: BakedOp._bake(baked, lookup)
 			results[tuple(subset)] = self.child(subset).perform(baked)
+			baked.close()
 		return results
 
 	@property

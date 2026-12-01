@@ -9,6 +9,7 @@ class UnlinkOp(Operation[None]):
 	"""
 
 	def _perform(self, font: font) -> None:
+		font.selection.all()
 		font.unlinkReferences()
 
 	@property

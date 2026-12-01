@@ -10,7 +10,7 @@ def chars(*, old: str, new: str, chars: Iterable[int]) -> Generator[html.Node | 
 	with C('html', lang='en'):
 		with C('head'):
 			yield S('meta', charset='utf-8')
-			with C('title'): yield f'Characters - {old} vs new {old}'
+			with C('title'): yield f'Characters - {old} vs new {new}'
 			yield S('link', rel='shortcut icon', href='favicon.ico')
 			with C('style'): yield '''
 @font-face {font-family: 'APL385';src: url('APL385.ttf');}

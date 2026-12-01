@@ -29,6 +29,7 @@ class ForkOp(Operation[Iterable[R]]): # Really, we would want `ForkOp[*R](Operat
 			font.save(original_path)
 			f = fontforge.open(child_path)
 			results.append(child.perform(f))
+			f.close()
 		return results
 
 	@property

@@ -46,13 +46,13 @@ class MultiGlyphOp(Operation[None]):
 						target.addReference(a, third)
 					case 2:
 						a, b = tuple(g.get(font).glyphname for g in self.glyphs)
-						target.addReference(a, psMat.compose(psMat.translate(-75, 137.5), third))
-						target.addReference(b, psMat.compose(psMat.translate(75, -137.5), third))
+						target.addReference(a, psMat.compose(third, psMat.translate(-75, 137.5)))
+						target.addReference(b, psMat.compose(third, psMat.translate(75, -137.5)))
 					case 3:
 						a, b, c = tuple(g.get(font).glyphname for g in self.glyphs)
-						target.addReference(a, psMat.compose(psMat.translate(-150, 275), third))
-						target.addReference(b,                                           third )
-						target.addReference(c, psMat.compose(psMat.translate(150, -275), third))
+						target.addReference(a, psMat.compose(third, psMat.translate(-150, 275)))
+						target.addReference(b,               third                             )
+						target.addReference(c, psMat.compose(third, psMat.translate(150, -275)))
 					case n:
 						raise RuntimeError(f'MultiGlyphOp: layout = {str(MultiLayout.DIAGONAL_3)}, len(glyphs) = {n} currently not supported.')
 			case MultiLayout.STACK:
