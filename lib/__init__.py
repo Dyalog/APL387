@@ -1,0 +1,97 @@
+from .model.operation import Operation, Op, Op_
+from .model.glyph import Glyph
+from .model import glyph
+from .operations.baked import BakedOp
+from .operations.bearings import BearingsOp
+from .operations.export import ExportOp
+from .operations.fork import ForkOp
+from .operations.kerning import KerningOp
+from .operations.math import MathOp
+from .operations.multi_glyph import MultiLayout, MultiGlyphOp
+from .operations.names import NamesOp
+from .operations.optical_bounds import OpticalBoundsOp
+from .operations.swap import SwapOp
+from .operations.unlink import UnlinkOp
+from .operations import query
+from . import html
+
+from typing import Callable, Iterable, Optional, TypeVar
+import fontforge # type: ignore
+
+R = TypeVar('R')
+
+__all__ = [
+	'operation',
+	'delay',
+	'pure',
+	
+	'baked',
+	'bearings',
+	'export',
+	'fork',
+	'kerning',
+	'math',
+	'multi_glyph',
+	'names',
+	'optical_bounds',
+	'swap',
+	'unlink',
+
+	'MultiLayout',
+	'Operation',
+	'Op',
+	'Op_',
+	'Glyph',
+
+	'glyph',
+	'query',
+	'html',
+]
+
+operation = Operation.annotation
+
+delay = Operation.delay
+
+pure = Operation.pure
+
+def baked(child: Callable[[list[str]], Operation[R]], filter: Callable[[str], bool]) -> BakedOp[R]:
+	return BakedOp(child, filter)
+
+def bearings(left: Optional[int], right: Optional[int], filter: Callable[[fontforge.glyph], bool]) -> BearingsOp:
+	return BearingsOp(left, right, filter)
+
+def export(file_path: str, extensions: list[str] | None = None) -> ExportOp:
+	if extensions is not None:
+		return ExportOp(file_path, extensions)
+	else:
+		return ExportOp(file_path)
+
+def fork(*children: Operation[R]) -> ForkOp[R]:
+	return ForkOp(*children)
+
+def kerning(pairs: Iterable[tuple[Glyph, Glyph, int]]) -> KerningOp:
+	return KerningOp(pairs)
+
+def math(properties: Iterable[tuple[str, int]], vconstruct: Iterable[tuple[Glyph, Iterable[tuple[Glyph, bool, int, int, int]]]], hconstruct: Iterable[tuple[Glyph, Iterable[tuple[Glyph, bool, int, int, int]]]]) -> MathOp:
+	return MathOp(properties, vconstruct, hconstruct)
+
+def multi_glyph(layout: MultiLayout, target: Glyph, glyphs: Iterable[Glyph], unlink: bool = False) -> MultiGlyphOp:
+	return MultiGlyphOp(layout, target, glyphs, unlink=unlink)
+
+def names(
+	*,
+	family_name: Optional[str] = None,
+	font_name: Optional[str] = None,
+	full_name: Optional[str] = None,
+	sfnt_names: Optional[dict[str, str]] = None,
+) -> NamesOp:
+	return NamesOp(family_name=family_name, font_name=font_name, full_name=full_name, sfnt_names=sfnt_names)
+
+def optical_bounds() -> OpticalBoundsOp:
+	return OpticalBoundsOp()
+
+def swap(find: Callable[[fontforge.glyph], Optional[Glyph]]) -> SwapOp:
+	return SwapOp(find)
+
+def unlink() -> UnlinkOp:
+	return UnlinkOp()
