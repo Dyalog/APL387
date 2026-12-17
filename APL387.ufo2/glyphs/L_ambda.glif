@@ -4,6 +4,9 @@
   <unicode hex="039B"/>
   <outline>
     <contour>
+      <point x="300" y="659" type="move" name="Tonos"/>
+    </contour>
+    <contour>
       <point x="300" y="0" type="move" name="Bottom"/>
     </contour>
     <contour>

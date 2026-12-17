@@ -44,7 +44,7 @@ class BakedOp(Operation[dict[tuple[str, ...], R]], Generic[R]):
 		dir = mkdtemp()
 		original_path = path.join(dir, f'{count()}---original.sfd')
 		results: dict[tuple[str, ...], R] = {}
-		for lookups in powerset(lookup for lookup in font.gsub_lookups if self.filter(font.getLookupInfo(lookup)[2][0][0])):
+		for lookups in powerset(lookup for lookup in font.gsub_lookups if len(font.getLookupInfo(lookup)[2]) and self.filter(font.getLookupInfo(lookup)[2][0][0])):
 			lookups = list(lookups)
 			subset = [font.getLookupInfo(lookup)[2][0][0] for lookup in lookups]
 			baked_path = path.join(dir, f'{count()}---{"-".join(subset)}.sfd')

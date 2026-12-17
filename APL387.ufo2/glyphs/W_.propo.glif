@@ -3,7 +3,12 @@
   <advance width="600"/>
   <outline>
     <contour>
-      <point x="71.4697" y="633.714"/>
+      <point x="300.205" y="-9.06055" type="move" name="Bottom"/>
+    </contour>
+    <contour>
+      <point x="302.135" y="653.164" type="move" name="Top"/>
+    </contour>
+    <contour>
       <point x="73.8604" y="615.855" type="qcurve" smooth="yes"/>
       <point x="134.39" y="165.732" type="line"/>
       <point x="263.167" y="367.756" type="line" smooth="yes"/>
@@ -35,6 +40,7 @@
       <point x="-14.7607" y="622.171"/>
       <point x="7.11429" y="650.808"/>
       <point x="42.8324" y="655.589"/>
+      <point x="71.4697" y="633.714"/>
     </contour>
   </outline>
 </glyph>

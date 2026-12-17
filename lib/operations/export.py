@@ -8,6 +8,7 @@ DEFAULT_EXTENSIONS = [
   'woff',
   'woff2',
   'svg',
+  'sfd',
 ]
 
 @final

@@ -3,6 +3,12 @@
   <advance width="600"/>
   <outline>
     <contour>
+      <point x="303.55" y="0" type="move" name="Bottom"/>
+    </contour>
+    <contour>
+      <point x="303.55" y="651" type="move" name="Top"/>
+    </contour>
+    <contour>
       <point x="221" y="651" type="qcurve" smooth="yes"/>
       <point x="245.633" y="651" type="line"/>
       <point x="361.5" y="651" type="line"/>
