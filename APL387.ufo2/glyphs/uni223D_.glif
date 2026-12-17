@@ -3,6 +3,6 @@
   <advance width="600"/>
   <unicode hex="223D"/>
   <outline>
-    <component base="uni223E" xScale="-1" xOffset="592.056"/>
+    <component base="part_lazy_s" xScale="-1" xOffset="592.056"/>
   </outline>
 </glyph>

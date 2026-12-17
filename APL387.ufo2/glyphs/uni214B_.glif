@@ -3,6 +3,6 @@
   <advance width="600"/>
   <unicode hex="214B"/>
   <outline>
-    <component base="ampersand" xScale="-1" yScale="-1" xOffset="593.062" yOffset="672"/>
+    <component base="part_ampersand" xScale="-1" yScale="-1" xOffset="593.062" yOffset="672"/>
   </outline>
 </glyph>
