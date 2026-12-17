@@ -14,11 +14,12 @@ from .operations.swap import SwapOp
 from .operations.unlink import UnlinkOp
 from .operations import query
 from . import html
+from typing import Any, Callable, Generator, Iterable, Optional, ParamSpec, TypeVar
 
-from typing import Callable, Iterable, Optional, TypeVar
 import fontforge # type: ignore
 
 R = TypeVar('R')
+P = ParamSpec('P')
 
 __all__ = [
 	'operation',
@@ -48,7 +49,8 @@ __all__ = [
 	'html',
 ]
 
-operation = Operation.annotation
+def operation(func: Callable[P, Generator[Operation[Any], Any, R]]) -> Callable[P, Operation[R]]:
+	return Operation.annotation(func)
 
 delay = Operation.delay
 
