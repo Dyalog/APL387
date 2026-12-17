@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="part_double_slash" format="1">
+  <advance width="600"/>
+  <outline>
+    <component base="part_slash" xOffset="-60"/>
+    <component base="part_slash" xOffset="85"/>
+  </outline>
+</glyph>

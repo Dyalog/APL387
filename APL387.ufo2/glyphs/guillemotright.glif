@@ -3,6 +3,43 @@
   <advance width="600"/>
   <unicode hex="00BB"/>
   <outline>
-    <component base="guillemotleft" xScale="-1" yScale="-1" xOffset="600" yOffset="649.999"/>
+    <contour>
+      <point x="304.818" y="449.892" type="line" smooth="yes"/>
+      <point x="274.818" y="475.892"/>
+      <point x="291.818" y="506.892" type="qcurve" smooth="yes"/>
+      <point x="301.818" y="522.892"/>
+      <point x="335.818" y="533.892"/>
+      <point x="350.818" y="522.892" type="qcurve" smooth="yes"/>
+      <point x="534.818" y="366.892" type="line" smooth="yes"/>
+      <point x="554.818" y="349.892"/>
+      <point x="553.818" y="301.892"/>
+      <point x="533.818" y="284.892" type="qcurve" smooth="yes"/>
+      <point x="347.818" y="126.892" type="line" smooth="yes"/>
+      <point x="332.818" y="115.892"/>
+      <point x="301.818" y="127.892"/>
+      <point x="291.818" y="143.892" type="qcurve" smooth="yes"/>
+      <point x="274.818" y="175.892"/>
+      <point x="306.818" y="202.892" type="qcurve" smooth="yes"/>
+      <point x="451.818" y="325.892" type="line"/>
+    </contour>
+    <contour>
+      <point x="64.8184" y="449.892" type="line" smooth="yes"/>
+      <point x="34.8184" y="475.892"/>
+      <point x="51.8184" y="506.892" type="qcurve" smooth="yes"/>
+      <point x="61.8184" y="522.892"/>
+      <point x="95.8184" y="533.892"/>
+      <point x="110.818" y="522.892" type="qcurve" smooth="yes"/>
+      <point x="294.818" y="366.892" type="line" smooth="yes"/>
+      <point x="314.818" y="349.892"/>
+      <point x="313.818" y="301.892"/>
+      <point x="293.818" y="284.892" type="qcurve" smooth="yes"/>
+      <point x="107.818" y="126.892" type="line" smooth="yes"/>
+      <point x="92.8184" y="115.892"/>
+      <point x="61.8184" y="127.892"/>
+      <point x="51.8184" y="143.892" type="qcurve" smooth="yes"/>
+      <point x="34.8184" y="175.892"/>
+      <point x="66.8184" y="202.892" type="qcurve" smooth="yes"/>
+      <point x="211.818" y="325.892" type="line"/>
+    </contour>
   </outline>
 </glyph>

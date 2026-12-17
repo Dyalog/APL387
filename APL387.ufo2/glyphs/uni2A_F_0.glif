@@ -3,6 +3,6 @@
   <advance width="600"/>
   <unicode hex="2AF0"/>
   <outline>
-    <component base="uni27DC" xScale="0" yScale="0" xyScale="1" yxScale="-1" xOffset="626.948" yOffset="33.0589"/>
+    <component base="part_lollipop" xScale="0" yScale="0" xyScale="-1" yxScale="1" xOffset="-33.3078" yOffset="626.699"/>
   </outline>
 </glyph>

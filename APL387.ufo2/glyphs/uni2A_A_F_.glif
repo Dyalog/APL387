@@ -3,6 +3,7 @@
   <advance width="600"/>
   <unicode hex="2AAF"/>
   <outline>
-    <component base="uni227C"/>
+    <component base="part_underbar"/>
+    <component base="part_curly_wedge_left"/>
   </outline>
 </glyph>
