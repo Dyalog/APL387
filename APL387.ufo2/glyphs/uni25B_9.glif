@@ -3,6 +3,6 @@
   <advance width="600"/>
   <unicode hex="25B9"/>
   <outline>
-    <component base="uni25B5" xScale="0" yScale="0" xyScale="-1" yxScale="1" xOffset="-25.0088" yOffset="625.034"/>
+    <component base="part_tri_small" xScale="0" yScale="0" xyScale="-1" yxScale="1" xOffset="-25.0088" yOffset="625.034"/>
   </outline>
 </glyph>

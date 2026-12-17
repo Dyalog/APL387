@@ -3,6 +3,7 @@
   <advance width="600"/>
   <unicode hex="229D"/>
   <outline>
-    <component base="uni2296"/>
+    <component base="part_circle"/>
+    <component base="part_bar"/>
   </outline>
 </glyph>
