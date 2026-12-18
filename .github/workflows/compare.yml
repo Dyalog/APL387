@@ -1,0 +1,80 @@
+name: Compare current font with proposed changes
+on:
+  workflow_call:
+    inputs:
+      pr:
+        description: 'Current PR number'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  compare:
+    name: Compare
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Clone repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - run: pip install -r scripts/requirements.txt
+
+      - name: Download FontForge
+        run: |
+          wget -O ff.AppImage https://github.com/fontforge/fontforge/releases/download/20251009/FontForge-2025-10-09-Linux-x86_64.AppImage
+          chmod +x ff.AppImage
+          ./ff.AppImage --appimage-extract > /dev/null
+          mv ./squashfs-root ./ff
+          rm ff.AppImage
+
+      - name: Find latest build
+        id: master-build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          RUN_ID=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/build.yml/runs?branch=master&event=push&status=completed&per_page=20" --jq '[.workflow_runs[] | select(.conclusion == "success")][0].id')
+          if [ -z "$RUN_ID" ] || [ "$RUN_ID" = "null" ]; then
+            echo "Couldn't find a successful build"
+            exit 1
+          fi
+          echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
+      
+      - name: Download old fonts
+        uses: actions/download-artifact@v4
+        with:
+          name: 'fonts'
+          run-id: ${{ steps.master-build.outputs.run_id }}
+          path: 'old'
+
+      - name: Download new fonts
+        uses: actions/download-artifact@v4
+        with:
+          name: 'fonts'
+          path: 'new'
+
+      - name: Generate pictures
+        run: |
+          ./ff/AppRun -script $(pwd)/scripts/glyph_pics.py $(pwd)/old/APL387.ttf $(pwd)/oldpics
+          ./ff/AppRun -script $(pwd)/scripts/glyph_pics.py $(pwd)/new/APL387.ttf $(pwd)/newpics
+
+      - name: Generate comparison
+        run: 'python scripts/compare.py oldpics newpics out/message.md out'
+
+      - name: Store number
+        run: echo ${{ inputs.pr }} > ./out/PR_NUMBER
+
+      - name: Upload comment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 'compare-comment'
+          path: |
+            out/
