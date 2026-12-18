@@ -8,6 +8,7 @@ on:
         type: string
 
 permissions:
+  actions: read
   contents: read
   pull-requests: write
 
@@ -54,6 +55,8 @@ jobs:
           name: 'fonts'
           run-id: ${{ steps.master-build.outputs.run_id }}
           path: 'old'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
 
       - name: Download new fonts
         uses: actions/download-artifact@v8
