@@ -14,8 +14,6 @@ new_dir = sys.argv[2]
 output = sys.argv[3]
 output_dir = mkdtemp()
 
-os.makedirs(output_dir, exist_ok=True)
-
 old = set(os.listdir(old_dir))
 new = set(os.listdir(new_dir))
 
