@@ -67,7 +67,7 @@ if not k: raise RuntimeError('Key not provided')
 k = k.strip()
 print(len(k))
 response = requests.post(f'https://starset.rubenverg.com/dih', json={
-	'key': os.getenv('DIH_KEY'),
+	'key': k,
 	'files': { fn: { 'data': b64(path.join(output_dir, fn)), 'extension': 'png' } for fn in os.listdir(output_dir) }
 })
 response.raise_for_status()
