@@ -2,7 +2,7 @@ name: Build font and deploy site
 on:
   push:
     branches: master
-  pull_request:
+  pull_request_target:
     branches: master
 
 permissions:
@@ -71,7 +71,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
   compare:
-    if: ${{ github.event_name == 'pull_request' }}
+    if: ${{ github.event_name == 'pull_request_target' }}
 
     needs:
       - build
