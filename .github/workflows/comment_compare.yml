@@ -15,7 +15,7 @@ jobs:
     name: Comment
     if: ${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' }}
     
-    runs-on: ubunut-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Download comment artifact
