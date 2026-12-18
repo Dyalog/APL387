@@ -5,11 +5,14 @@ from os import path
 from PIL import Image
 import numpy as np
 import unicodedata
+import base64
+import requests
+from tempfile import mkdtemp
 
 old_dir = sys.argv[1]
 new_dir = sys.argv[2]
 output = sys.argv[3]
-output_dir = sys.argv[4]
+output_dir = mkdtemp()
 
 os.makedirs(output_dir, exist_ok=True)
 
@@ -56,6 +59,16 @@ def character_col(fn: str):
 	cp = int(fn, base=16)
 	return f'U+{fn} *{unicodedata.name(chr(cp))}*'
 
+def b64(path: str):
+	with open(path, 'rb') as f:
+		data = f.read()
+	return base64.b64encode(data).decode()
+
+urls: dict[str, str] = { k: f'https://starset.rubenverg.com/dih/{v}' for k, v in requests.post(f'https://starset.rubenverg.com/dih', json={
+	'key': os.getenv('DIH_KEY'),
+	'files': { fn: { 'data': b64(path.join(output_dir, fn)), 'extension': 'png' } for fn in os.listdir(output_dir) }
+}).json().items() }
+
 with open(output, mode='w', encoding='utf-8') as f:
 	if len(removed):
 		f.write(f'''
@@ -67,7 +80,7 @@ with open(output, mode='w', encoding='utf-8') as f:
 | Character | Old |
 | --------- | --- |
 ''')
-		for r in sorted(removed, key=key): f.write(f'| {character_col(r)} | ![Removed glyph: U+{r.removesuffix('.png')}](./o_{r}) |\n')
+		for r in sorted(removed, key=key): f.write(f'| {character_col(r)} | ![Removed glyph: U+{r.removesuffix('.png')}]({urls[f'o_{r}']}) |\n')
 		f.write('</details>\n\n')
 
 	if len(added):
@@ -80,7 +93,7 @@ with open(output, mode='w', encoding='utf-8') as f:
 | Character | New |
 | --------- | --- |
 ''')
-		for a in sorted(added, key=key): f.write(f'| {character_col(a)} | ![Added glyph: U+{a.removesuffix('.png')}](./n_{a}) |\n')
+		for a in sorted(added, key=key): f.write(f'| {character_col(a)} | ![Added glyph: U+{a.removesuffix('.png')}]({urls[f'n_{a}']}) |\n')
 		f.write('</details>\n\n')
 	
 	if len(changed):
@@ -93,7 +106,7 @@ with open(output, mode='w', encoding='utf-8') as f:
 | Character | Old | New | Differences |
 | --------- | --- | --- | ----------- |
 ''')
-		for c in sorted(changed, key=key): f.write(f'| {character_col(c)} | ![Changed glyph before: U+{c.removesuffix('.png')}](./o_{c}) | ![Changed glyph after: U+{c.removesuffix('.png')}](./n_{c}) | ![Changed glyph differences: U+{c.removesuffix('.png')}](./d_{c}) |\n')
+		for c in sorted(changed, key=key): f.write(f'| {character_col(c)} | ![Changed glyph before: U+{c.removesuffix('.png')}]({urls[f'o_{c}']}) | ![Changed glyph after: U+{c.removesuffix('.png')}]({urls[f'n_{c}']}) | ![Changed glyph differences: U+{c.removesuffix('.png')}]({urls[f'd_{c}']}) |\n')
 		f.write('</details>\n\n')
 
 	if len(added) == len(removed) == len(changed) == 0: f.write('No changes detected.')
