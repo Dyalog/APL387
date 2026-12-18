@@ -30,12 +30,7 @@ jobs:
         working-directory: ${{ runner.temp }}/comment
         run: |
           PR_NUMBER=$(<PR_NUMBER)
-          cmd=(gh pr comment $PR_NUMBER -F message.md)
-          shopt -s nullglob
-          for file in ./*.png; do
-            cmd+=(--attach "$file")
-          done
-          "${cmd[@]}"
+          gh pr comment $PR_NUMBER -F message.md
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
