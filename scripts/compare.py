@@ -62,10 +62,12 @@ def b64(path: str):
 		data = f.read()
 	return base64.b64encode(data).decode()
 
-urls: dict[str, str] = { k: f'https://starset.rubenverg.com/dih/{v}' for k, v in requests.post(f'https://starset.rubenverg.com/dih', json={
+response = requests.post(f'https://starset.rubenverg.com/dih', json={
 	'key': os.getenv('DIH_KEY'),
 	'files': { fn: { 'data': b64(path.join(output_dir, fn)), 'extension': 'png' } for fn in os.listdir(output_dir) }
-}).json().items() }
+})
+response.raise_for_status()
+urls: dict[str, str] = { k: f'https://starset.rubenverg.com/dih/{v}' for k, v in response.json().items() }
 
 with open(output, mode='w', encoding='utf-8') as f:
 	if len(removed):
