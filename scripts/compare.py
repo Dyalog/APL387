@@ -62,6 +62,10 @@ def b64(path: str):
 		data = f.read()
 	return base64.b64encode(data).decode()
 
+k = os.getenv('DIH_KEY')
+if not k: raise RuntimeError('Key not provided')
+k = k.strip()
+print(len(k))
 response = requests.post(f'https://starset.rubenverg.com/dih', json={
 	'key': os.getenv('DIH_KEY'),
 	'files': { fn: { 'data': b64(path.join(output_dir, fn)), 'extension': 'png' } for fn in os.listdir(output_dir) }
