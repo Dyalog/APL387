@@ -63,13 +63,17 @@ control_pictures = {
 	0x2424: 'NL',
 }
 
-def no_bearing(name: str, codepoint: int) -> bool:
-	return ( name.startswith('part_')         # ignore parts
-				or name.endswith('.bottom')         # ignore math components
+def is_math_component(name: str) -> bool:
+	return ( name.endswith('.bottom')
 				or name.endswith('.top')
 				or name.endswith('.left')
 				or name.endswith('.right')
 				or name.endswith('.extender')
+	)
+
+def no_bearing(name: str, codepoint: int) -> bool:
+	return ( name.startswith('part_')         # ignore parts
+				or is_math_component(name)          # ignore math components
 				or 0x2500 <= codepoint <= 0x259f    # ignore box drawing and related
 				or 0x1fb00 <= codepoint <= 0x1fbff
 				or 0x1ccc0 <= codepoint <= 0x1cebf
@@ -98,6 +102,8 @@ def export_one(name: str, subset: list[str]) -> Op_:
 
 @operation
 def monospace() -> Op_:
+	yield delete(lambda gl: is_math_component(gl.glyphname))
+
 	with open(f'{path}/output/index.html', 'w', encoding='utf-8') as file:
 		file.write(pages.index(old='APL385', new='APL387', propo=False, compare_name='compare', features=FEATURES))
 	
