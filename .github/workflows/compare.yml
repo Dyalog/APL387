@@ -21,14 +21,6 @@ jobs:
       - name: Clone repository
         uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-          cache: 'pip'
-
-      - run: pip install -r scripts/requirements.txt
-
       - name: Download FontForge
         run: |
           wget -O ff.AppImage https://github.com/fontforge/fontforge/releases/download/20251009/FontForge-2025-10-09-Linux-x86_64.AppImage
@@ -66,15 +58,9 @@ jobs:
 
       - name: Generate pictures
         run: |
-          ./ff/AppRun -script $(pwd)/scripts/glyph_pics.py $(pwd)/old/APL387.ttf $(pwd)/oldpics
-          ./ff/AppRun -script $(pwd)/scripts/glyph_pics.py $(pwd)/new/APL387.ttf $(pwd)/newpics
-
-      - name: Generate comparison
-        run: |
           mkdir out
-          python scripts/compare.py oldpics newpics out/message.md "$DIH_KEY"
-        env:
-          DIH_KEY: ${{ secrets.DIH_KEY }}
+          ./ff/AppRun -script $(pwd)/scripts/glyph_pics.py $(pwd)/old/APL387.ttf $(pwd)/out/oldpics
+          ./ff/AppRun -script $(pwd)/scripts/glyph_pics.py $(pwd)/new/APL387.ttf $(pwd)/out/newpics
 
       - name: Store number
         run: echo ${{ inputs.pr }} > ./out/PR_NUMBER

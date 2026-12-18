@@ -13,7 +13,6 @@ old_dir = sys.argv[1]
 new_dir = sys.argv[2]
 output = sys.argv[3]
 output_dir = mkdtemp()
-k = sys.argv[4]
 
 old = set(os.listdir(old_dir))
 new = set(os.listdir(new_dir))
@@ -63,6 +62,9 @@ def b64(path: str):
 		data = f.read()
 	return base64.b64encode(data).decode()
 
+k = os.getenv('DIH_KEY')
+if not k: raise RuntimeError('Key not provided')
+k = k.strip()
 print(len(k))
 response = requests.post(f'https://starset.rubenverg.com/dih', json={
 	'key': k,
