@@ -73,4 +73,5 @@ jobs:
         working-directory: out
         run: gh pr comment $CURRENT_PR -F message.md
         env:
+          GH_TOKEN: ${{ github.token }}
           CURRENT_PR: ${{ github.event.inputs.pr }}
