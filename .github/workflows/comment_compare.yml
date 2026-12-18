@@ -32,4 +32,5 @@ jobs:
           PR_NUMBER=$(<PR_NUMBER)
           gh pr comment $PR_NUMBER -F message.md
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
