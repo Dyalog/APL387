@@ -2,7 +2,7 @@ name: Comment comparison
 on:
   workflow_run:
     workflows:
-      - .github/workflows/compare.yml
+      - Build font and deploy site
     types:
       - completed
 
