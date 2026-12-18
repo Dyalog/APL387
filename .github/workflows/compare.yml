@@ -70,7 +70,7 @@ jobs:
           ./ff/AppRun -script $(pwd)/scripts/glyph_pics.py $(pwd)/new/APL387.ttf $(pwd)/newpics
 
       - name: Generate comparison
-        run: 'python scripts/compare.py oldpics newpics out/message.md'
+        run: 'mkdir out && python scripts/compare.py oldpics newpics out/message.md'
         env:
           DIH_KEY: ${{ secrets.DIH_KEY }}
 
