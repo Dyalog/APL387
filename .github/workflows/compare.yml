@@ -1,6 +1,11 @@
 name: Compare current font with proposed changes
 on:
   workflow_call:
+    inputs:
+      pr:
+        description: 'Current PR number'
+        required: true
+        type: number
 
 permissions:
   contents: read
@@ -66,4 +71,6 @@ jobs:
 
       - name: Comment
         working-directory: out
-        run: gh issue comment -F message.md
+        run: gh pr comment $CURRENT_PR -F message.md
+        env:
+          CURRENT_PR: ${{ github.event.inputs.pr }}
