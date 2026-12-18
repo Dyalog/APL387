@@ -1,0 +1,429 @@
+#	base: 0041 A
+00c0	À
+00c1	Á
+00c2	Â
+00c3	Ã
+00c4	Ä
+00c5	Å
+0100	Ā
+0102	Ă
+0104	Ą
+01cd	Ǎ
+0200	Ȁ
+#	0202	Ȃ	[mark]
+0226	Ȧ
+#	1e00	Ḁ	[mark]
+#	1ea0	Ạ	[mark]
+1ea2	Ả
+#	base: 0042 B
+1e02	Ḃ
+#	1e04	Ḅ	[mark]
+#	1e06	Ḇ	[mark]
+#	base: 0043 C
+00c7	Ç
+0106	Ć
+0108	Ĉ
+010a	Ċ
+010c	Č
+#	base: 0044 D
+010e	Ď
+1e0a	Ḋ
+#	1e0c	Ḍ	[mark]
+#	1e0e	Ḏ	[mark]
+1e10	Ḑ
+#	1e12	Ḓ	[mark]
+#	base: 0045 E
+00c8	È
+00c9	É
+00ca	Ê
+00cb	Ë
+0112	Ē
+0114	Ĕ
+0116	Ė
+0118	Ę
+011a	Ě
+0204	Ȅ
+#	0206	Ȇ	[mark]
+0228	Ȩ
+#	1e18	Ḙ	[mark]
+#	1e1a	Ḛ	[mark]
+#	1eb8	Ẹ	[mark]
+1eba	Ẻ
+1ebc	Ẽ
+#	base: 0046 F
+1e1e	Ḟ
+#	base: 0047 G
+011c	Ĝ
+011e	Ğ
+0120	Ġ
+0122	Ģ
+01e6	Ǧ
+01f4	Ǵ
+1e20	Ḡ
+#	base: 0048 H
+0124	Ĥ
+021e	Ȟ
+1e22	Ḣ
+#	1e24	Ḥ	[mark]
+1e26	Ḧ
+1e28	Ḩ
+#	1e2a	Ḫ	[mark]
+#	base: 0049 I
+00cc	Ì
+00cd	Í
+00ce	Î
+00cf	Ï
+0128	Ĩ
+012a	Ī
+012c	Ĭ
+012e	Į
+0130	İ
+01cf	Ǐ
+0208	Ȉ
+#	020a	Ȋ	[mark]
+#	1e2c	Ḭ	[mark]
+1ec8	Ỉ
+#	1eca	Ị	[mark]
+#	base: 004a J
+0134	Ĵ
+#	base: 004b K
+0136	Ķ
+01e8	Ǩ
+1e30	Ḱ
+#	1e32	Ḳ	[mark]
+#	1e34	Ḵ	[mark]
+#	base: 004c L
+0139	Ĺ
+013b	Ļ
+#	013d	Ľ	[mark]
+#	013f	Ŀ	[mark]
+#	1e36	Ḷ	[mark]
+#	1e3a	Ḻ	[mark]
+#	1e3c	Ḽ	[mark]
+#	base: 004d M
+1e3e	Ḿ
+1e40	Ṁ
+#	1e42	Ṃ	[mark]
+#	base: 004e N
+00d1	Ñ
+0143	Ń
+0145	Ņ
+0147	Ň
+01f8	Ǹ
+1e44	Ṅ
+#	1e46	Ṇ	[mark]
+#	1e48	Ṉ	[mark]
+#	1e4a	Ṋ	[mark]
+#	base: 004f O
+00d2	Ò
+00d3	Ó
+00d4	Ô
+00d5	Õ
+00d6	Ö
+014c	Ō
+014e	Ŏ
+0150	Ő
+#	01a0 	Ơ	[mark]
+01d1	Ǒ
+01ea	Ǫ
+020c	Ȍ
+#	020e	Ȏ	[mark]
+022e	Ȯ
+#	1ecc	Ọ	[mark]
+1ece	Ỏ
+#	base: 0050 P
+1e54	Ṕ
+1e56	Ṗ
+#	base: 0051 Q
+#	base: 0052 R
+0154	Ŕ
+0156	Ŗ
+0158	Ř
+0210	Ȑ
+#	0212	Ȓ	[mark]
+1e58	Ṙ
+#	1e5a	Ṛ	[mark]
+#	1e5e	Ṟ	[mark]
+#	base: 0053 S
+015a	Ś
+015c	Ŝ
+015e	Ş
+0160	Š
+#	0218	Ș	[mark]
+1e60	Ṡ
+#	1e62	Ṣ	[mark]
+#	base: 0054 T
+0162	Ţ
+0164	Ť
+#	021a	Ț	[mark]
+1e6a	Ṫ
+#	1e6c	Ṭ	[mark]
+#	1e6e	Ṯ	[mark]
+#	1e70	Ṱ	[mark]
+#	base: 0055 U
+00d9	Ù
+00da	Ú
+00db	Û
+00dc	Ü
+0168	Ũ
+016a	Ū
+016c	Ŭ
+016e	Ů
+0170	Ű
+0172	Ų
+#	01af	Ư	[mark]
+01d3	Ǔ
+0214	Ȕ
+#	0216	Ȗ	[mark]
+#	1e72	Ṳ	[mark]
+#	1e74	Ṵ	[mark]
+#	1e76	Ṷ	[mark]
+#	1ee4	Ụ	[mark]
+1ee6	Ủ
+#	base: 0056 V
+1e7c	Ṽ
+#	1e7e	Ṿ	[mark]
+#	base: 0057 W
+0174	Ŵ
+1e80	Ẁ
+1e82	Ẃ
+1e84	Ẅ
+1e86	Ẇ
+#	1e88	Ẉ	[mark]
+#	base: 0058 X
+1e8a	Ẋ
+1e8c	Ẍ
+#	base: 0059 Y
+00dd	Ý
+0176	Ŷ
+0178	Ÿ
+0232	Ȳ
+1e8e	Ẏ
+1ef2	Ỳ
+#	1ef4	Ỵ	[mark]
+1ef6	Ỷ
+1ef8	Ỹ
+#	base: 005a Z
+0179	Ź
+017b	Ż
+017d	Ž
+1e90	Ẑ
+#	1e92	Ẓ	[mark]
+#	1e94	Ẕ	[mark]
+#	base: 0061 a
+00e0	à
+00e1	á
+00e2	â
+00e3	ã
+00e4	ä
+00e5	å
+0101	ā
+0103	ă
+0105	ą
+01ce	ǎ
+0201	ȁ
+#	0203	ȃ	[mark]
+0227	ȧ
+#	1e01	ḁ	[mark]
+#	1e9a	ẚ	[mark]
+#	1ea1	ạ	[mark]
+1ea3	ả
+#	base: 0062 b
+1e03	ḃ
+#	1e05	ḅ	[mark]
+#	1e07	ḇ	[mark]
+#	base: 0063 c
+00e7	ç
+0107	ć
+0109	ĉ
+010b	ċ
+010d	č
+#	base: 0064 d
+#	010f	ď	[mark]
+1e0b	ḋ
+#	1e0d	ḍ	[mark]
+#	1e0f	ḏ	[mark]
+1e11	ḑ
+#	1e13	ḓ	[mark]
+#	base: 0065 e
+00e8	è
+00e9	é
+00ea	ê
+00eb	ë
+0113	ē
+0115	ĕ
+0117	ė
+0119	ę
+011b	ě
+0205	ȅ
+#	0207	ȇ	[mark]
+0229	ȩ
+#	1e19	ḙ	[mark]
+#	1e1b	ḛ	[mark]
+#	1eb9	ẹ	[mark]
+1ebb	ẻ
+1ebd	ẽ
+#	base: 0066 f
+1e1f	ḟ
+#	base: 0067 g
+011d	ĝ
+011f	ğ
+0121	ġ
+#	0123	ģ	[attach]
+01e7	ǧ
+01f5	ǵ
+1e21	ḡ
+#	base: 0068 h
+0125	ĥ
+021f	ȟ
+1e23	ḣ
+#	1e25	ḥ	[mark]
+1e27	ḧ
+1e29	ḩ
+#	1e2b	ḫ	[mark]
+#	1e96	ẖ	[mark]
+#	base: 0069 i
+00ec	ì
+00ed	í
+00ee	î
+00ef	ï
+0129	ĩ
+012b	ī
+012d	ĭ
+012f	į
+01d0	ǐ
+0209	ȉ
+#	020b	ȋ	[mark]
+#	1e2d	ḭ	[mark]
+1ec9	ỉ
+#	1ecb	ị	[mark]
+#	base: 006a j
+0135	ĵ
+#	base: 006b k
+0137	ķ
+01e9	ǩ
+1e31	ḱ
+#	1e33	ḳ	[mark]
+#	1e35	ḵ	[mark]
+#	base: 006c l
+013a	ĺ
+013c	ļ
+#	013e	ľ	[mark]
+#	0140	ŀ	[mark]
+#	1e37	ḷ	[mark]
+#	1e3b	ḻ	[mark]
+#	1e3d	ḽ	[mark]
+#	base: 006d m
+1e3f	ḿ
+1e41	ṁ
+#	1e43	ṃ	[mark]
+#	base: 006e n
+00f1	ñ
+0144	ń
+0146	ņ
+0148	ň
+#	0149	ŉ	[mark]
+01f9	ǹ
+1e45	ṅ
+#	1e47	ṇ	[mark]
+#	1e49	ṉ	[mark]
+#	1e4b	ṋ	[mark]
+#	base: 006f o
+00f2	ò
+00f3	ó
+00f4	ô
+00f5	õ
+00f6	ö
+014d	ō
+014f	ŏ
+0151	ő
+#	01a1	ơ	[mark]
+01d2	ǒ
+01eb	ǫ
+020d	ȍ
+#	020f	ȏ	[mark]
+022f	ȯ
+#	1ecd	ọ	[mark]
+1ecf	ỏ
+#	base: 0070 p
+1e55	ṕ
+1e57	ṗ
+#	base: 0071 q
+#	base: 0072 r
+0155	ŕ
+0157	ŗ
+0159	ř
+0211	ȑ
+#	0213	ȓ	[mark]
+1e59	ṙ
+#	1e5b	ṛ	[mark]
+#	1e5f	ṟ	[mark]
+#	base: 0073 s
+015b	ś
+015d	ŝ
+015f	ş
+0161	š
+#	0219	ș	[mark]
+1e61	ṡ
+#	1e63	ṣ	[mark]
+#	base: 0074 t
+0163	ţ
+#	0165	ť	[mark]
+#	021b	ț	[mark]
+1e6b	ṫ
+#	1e6d	ṭ	[mark]
+#	1e6f	ṯ	[mark]
+#	1e71	ṱ	[mark]
+1e97	ẗ
+#	base: 0075 u
+00f9	ù
+00fa	ú
+00fb	û
+00fc	ü
+0169	ũ
+016b	ū
+016d	ŭ
+016f	ů
+0171	ű
+0173	ų
+#	01b0	ư	[mark]
+01d4	ǔ
+0215	ȕ
+#	0217	ȗ	[mark]
+#	1e73	ṳ	[mark]
+#	1e75	ṵ	[mark]
+#	1e77	ṷ	[mark]
+#	1ee5	ụ	[mark]
+1ee7	ủ
+#	base: 0076 v
+1e7d	ṽ
+#	1e7f	ṿ	[mark]
+#	base: 0077 w
+0175	ŵ
+1e81	ẁ
+1e83	ẃ
+1e85	ẅ
+1e87	ẇ
+#	1e89	ẉ	[mark]
+1e98	ẘ
+#	base: 0078 x
+1e8b	ẋ
+1e8d	ẍ
+#	base: 0079 y
+00fd	ý
+00ff	ÿ
+0177	ŷ
+0233	ȳ
+1e8f	ẏ
+1e99	ẙ
+1ef3	ỳ
+#	1ef5	ỵ	[mark]
+1ef7	ỷ
+1ef9	ỹ
+#	base: 007a z
+017a	ź
+017c	ż
+017e	ž
+1e91	ẑ
+#	1e93	ẓ	[mark]
+#	1e95	ẕ	[mark]

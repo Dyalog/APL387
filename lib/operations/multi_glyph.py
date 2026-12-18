@@ -12,6 +12,7 @@ def scale_from_center(w: int, h: int, sx: float, sy: float | None = None) -> tup
 class MultiLayout(str, Enum):
 	DIAGONAL_3 = 'diagonal_3'
 	STACK = 'stack'
+	COMBINING = 'combining'
 
 @final
 class MultiGlyphOp(Operation[None]):
@@ -58,6 +59,10 @@ class MultiGlyphOp(Operation[None]):
 			case MultiLayout.STACK:
 				for g in self.glyphs:
 					target.addReference(g.get(font).glyphname)
+			case MultiLayout.COMBINING:
+				if len(self.glyphs):
+					target.user_decomp = ' '.join(g.get(font).glyphname for g in self.glyphs)
+				target.build()
 		if self.unlink:
 			target.unlinkRef()
 

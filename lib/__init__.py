@@ -1,6 +1,7 @@
 from .model.operation import Operation, Op, Op_
 from .model.glyph import Glyph
 from .model import glyph
+from .operations.anchors import AnchorType, MathAnchorsOp
 from .operations.baked import BakedOp
 from .operations.bearings import BearingsOp
 from .operations.delete import DeleteOp
@@ -34,12 +35,14 @@ __all__ = [
 	'fork',
 	'kerning',
 	'math',
+	'math_anchors',
 	'multi_glyph',
 	'names',
 	'optical_bounds',
 	'swap',
 	'unlink',
 
+	'AnchorType',
 	'MultiLayout',
 	'Operation',
 	'Op',
@@ -81,6 +84,9 @@ def kerning(pairs: Iterable[tuple[Glyph, Glyph, int]]) -> KerningOp:
 
 def math(properties: Iterable[tuple[str, int]], vconstruct: Iterable[tuple[Glyph, Iterable[tuple[Glyph, bool, int, int, int]]]], hconstruct: Iterable[tuple[Glyph, Iterable[tuple[Glyph, bool, int, int, int]]]]) -> MathOp:
 	return MathOp(properties, vconstruct, hconstruct)
+
+def math_anchors(is_anchor: Callable[[str, AnchorType, float, float], bool], filter: Callable[[fontforge.glyph], bool]) -> MathAnchorsOp:
+	return MathAnchorsOp(is_anchor, filter)
 
 def multi_glyph(layout: MultiLayout, target: Glyph, glyphs: Iterable[Glyph], unlink: bool = False) -> MultiGlyphOp:
 	return MultiGlyphOp(layout, target, glyphs, unlink=unlink)

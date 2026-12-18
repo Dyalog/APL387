@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="acutecomb.tonos" format="1">
+  <advance width="0"/>
+  <outline>
+    <contour>
+      <point x="-151" y="666.61" type="move" name="_Tonos"/>
+    </contour>
+    <contour>
+      <point x="-384.587" y="499.637" type="qcurve" smooth="yes"/>
+      <point x="-396.209" y="508.178"/>
+      <point x="-402.026" y="535.856"/>
+      <point x="-392.89" y="548.76" type="qcurve" smooth="yes"/>
+      <point x="-304.33" y="676.769" type="line" smooth="yes"/>
+      <point x="-294.252" y="690.014"/>
+      <point x="-268.452" y="695.148"/>
+      <point x="-256.83" y="686.608" type="qcurve" smooth="yes"/>
+      <point x="-245.551" y="679.007"/>
+      <point x="-239.391" y="650.389"/>
+      <point x="-247.931" y="638.767" type="qcurve" smooth="yes"/>
+      <point x="-337.43" y="510.415" type="line" smooth="yes"/>
+      <point x="-346.568" y="497.512"/>
+      <point x="-373.308" y="492.036"/>
+    </contour>
+  </outline>
+</glyph>

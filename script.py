@@ -101,8 +101,18 @@ def export_one(name: str, subset: list[str]) -> Op_:
 	yield export(f'{path}/output/{file_name}')
 
 @operation
+def common_late() -> Op_:
+	with open(f'{path}/compositions.tsv') as file:
+		reader = csv.reader(file, delimiter='\t')
+		for line in reader:
+			if line[0] == '#': continue
+			codepoint = int(line[0], base=16)
+			yield multi_glyph(MultiLayout.COMBINING, glyph.ByCodepoint(codepoint), [])
+
+@operation
 def monospace() -> Op_:
 	yield delete(lambda gl: is_math_component(gl.glyphname))
+	yield common_late()
 
 	with open(f'{path}/output/index.html', 'w', encoding='utf-8') as file:
 		file.write(pages.index(old='APL385', new='APL387', propo=False, compare_name='compare', features=FEATURES))
@@ -115,7 +125,7 @@ def monospace() -> Op_:
 		chars = sorted(gl.unicode for gl in (yield query.glyphs()) if gl.unicode != -1)
 		file.write(pages.chars(old='APL385', new='APL387', chars=chars))
 
-	yield baked(lambda subset: export_one('APL387', subset), lambda _: True)
+	yield baked(lambda subset: export_one('APL387', subset), lambda fea: fea.startswith('ss') or fea.startswith('cv'))
 
 @operation
 def proportional() -> Op_:
@@ -123,6 +133,8 @@ def proportional() -> Op_:
 	
 	yield bearings(50, 50, lambda g: not no_bearing(g.glyphname, g.unicode))
 	yield bearings(200, None, lambda g: g.unicode in [0x20, 0xa0])
+
+	yield math_anchors(lambda nam, ty, _x, _y: nam == 'Top' or (nam == 'Bottom' and ty == 'mark'), lambda _: True)
 
 	with open(f'{path}/kerning.tsv') as file:
 		reader = csv.reader(file, delimiter='\t')
@@ -136,6 +148,8 @@ def proportional() -> Op_:
 			((glyph.ByName(k), ((glyph.ByName(g), x, s, e, a) for g, x, s, e, a in v)) for k, v in data['hconstruct'].items()),
 		)
 
+	yield common_late()
+
 	with open(f'{path}/output/335.html', 'w', encoding='utf-8') as file:
 		file.write(pages.index(old='APL333', new='APL335', propo=True, compare_name='compare335', features=FEATURES))
 	
@@ -143,7 +157,7 @@ def proportional() -> Op_:
 		chars = sorted(gl.unicode for gl in (yield query.glyphs()) if gl.unicode != -1)
 		file.write(pages.compare(old='APL333', new='APL335', propo=True, features=FEATURES, chars=chars))
 
-	yield baked(lambda subset: export_one('APL335', subset), lambda _: True)
+	yield baked(lambda subset: export_one('APL335', subset), lambda fea: fea.startswith('ss') or fea.startswith('cv'))
 
 @operation
 def main() -> Op_:

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="tonos" format="1">
+  <advance width="600"/>
+  <unicode hex="0384"/>
+  <outline>
+    <contour>
+      <point x="449" y="666.61" type="move" name="_Tonos"/>
+    </contour>
+    <component base="acutecomb.tonos" xOffset="600"/>
+  </outline>
+</glyph>
