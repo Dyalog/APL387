@@ -49,14 +49,14 @@ jobs:
           echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
       
       - name: Download old fonts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: 'fonts'
           run-id: ${{ steps.master-build.outputs.run_id }}
           path: 'old'
 
       - name: Download new fonts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: 'fonts'
           path: 'new'
