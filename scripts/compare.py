@@ -97,3 +97,5 @@ with open(output, mode='w', encoding='utf-8') as f:
 		f.write('</details>\n\n')
 
 	if len(added) == len(removed) == len(changed) == 0: f.write('No changes detected.')
+
+print(f'{len(old)} old, {len(new)} new, {len(removed)} removed, {len(added)} added, {len(common)} in common, {len(changed)} changed')
