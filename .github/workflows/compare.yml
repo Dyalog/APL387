@@ -5,7 +5,7 @@ on:
       pr:
         description: 'Current PR number'
         required: true
-        type: number
+        type: string
 
 permissions:
   contents: read
@@ -71,7 +71,6 @@ jobs:
 
       - name: Comment
         working-directory: out
-        run: gh pr comment $CURRENT_PR -F message.md
+        run: gh pr comment ${{ github.event.inputs.pr }} -F message.md
         env:
           GH_TOKEN: ${{ github.token }}
-          CURRENT_PR: ${{ github.event.inputs.pr }}
