@@ -17,6 +17,11 @@ jobs:
     runs-on: ubuntu-22.04
 
     steps:
+      - run: echo ${{ github.event.inputs.pr }}
+      - run: echo $AAA
+        env:
+          AAA: ${{ github.event.inputs.pr }}
+
       - name: Clone repository
         uses: actions/checkout@v4
 
