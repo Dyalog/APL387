@@ -1,0 +1,33 @@
+name: Comment comparison
+on:
+  workflow_run:
+    workflows:
+      - Build font and deploy site
+    types:
+      - completed
+
+permissions:
+  actions: read
+  pull-requests: write
+
+jobs:
+  comment:
+    name: Comment
+    if: ${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' }}
+    
+    runs-on: ubunut-latest
+
+    steps:
+      - name: Download comment artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: 'compare-comment'
+          path: '${{ runner.temp }}/comment'
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Comment on the PR
+        working-directory: ${{ runner.temp }}/comment
+        run: |
+          PR_NUMBER=$(<PR_NUMBER)
+          gh pr comment $PR_NUMBER -F message.md

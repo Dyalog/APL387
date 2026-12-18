@@ -4,6 +4,7 @@ from .model import glyph
 from .operations.anchors import AnchorType, MathAnchorsOp
 from .operations.baked import BakedOp
 from .operations.bearings import BearingsOp
+from .operations.delete import DeleteOp
 from .operations.export import ExportOp
 from .operations.fork import ForkOp
 from .operations.kerning import KerningOp
@@ -29,6 +30,7 @@ __all__ = [
 	
 	'baked',
 	'bearings',
+	'delete',
 	'export',
 	'fork',
 	'kerning',
@@ -64,6 +66,9 @@ def baked(child: Callable[[list[str]], Operation[R]], filter: Callable[[str], bo
 
 def bearings(left: Optional[int], right: Optional[int], filter: Callable[[fontforge.glyph], bool]) -> BearingsOp:
 	return BearingsOp(left, right, filter)
+
+def delete(filter: Callable[[fontforge.glyph], bool]) -> DeleteOp:
+	return DeleteOp(filter)
 
 def export(file_path: str, extensions: list[str] | None = None) -> ExportOp:
 	if extensions is not None:
