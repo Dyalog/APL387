@@ -58,8 +58,8 @@ jobs:
 
       - name: Generate pictures
         run: |
-          ./ff/AppRun -script $(pwd)/scripts/glyph_pics.py $(pwd)/old/APL387.ttf oldpics
-          ./ff/AppRun -script $(pwd)/scripts/glyph_pics.py $(pwd)/new/APL387.ttf newpics
+          ./ff/AppRun -script $(pwd)/scripts/glyph_pics.py $(pwd)/old/APL387.ttf $(pwd)/oldpics
+          ./ff/AppRun -script $(pwd)/scripts/glyph_pics.py $(pwd)/new/APL387.ttf $(pwd)/newpics
 
       - name: Generate comparison
         run: 'python scripts/compare.py oldpics newpics out/message.md out'
