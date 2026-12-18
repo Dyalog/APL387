@@ -962,103 +962,91 @@ feature mkmk {
 	\macron \degree \plusminus \uni00B2 \uni00B3 \acute \uni00B5 \paragraph 
 	\periodcentered \cedilla \uni00B9 \ordmasculine \guillemotright \onequarter 
 	\onehalf \threequarters \questiondown \AE \Eth \multiply \Oslash \Thorn 
-	\germandbls \agrave \aacute \acircumflex \atilde \adieresis \aring \ae \ccedilla 
-	\egrave \eacute \ecircumflex \edieresis \igrave \iacute \icircumflex \idieresis 
-	\eth \ntilde \ograve \oacute \ocircumflex \otilde \odieresis \divide \oslash 
-	\ugrave \uacute \ucircumflex \udieresis \yacute \thorn \ydieresis \amacron 
-	\abreve \aogonek \cacute \ccircumflex \cdotaccent \ccaron \dcaron \Dcroat 
-	\dcroat \emacron \ebreve \edotaccent \eogonek \ecaron \gcircumflex \gbreve 
-	\gdotaccent \uni0123 \hcircumflex \Hbar \hbar \itilde \imacron \ibreve \iogonek 
-	\dotlessi \IJ \ij \jcircumflex \uni0137 \kgreenlandic \lacute \uni013C \Lcaron 
-	\lcaron \Ldot \ldot \Lslash \lslash \nacute \uni0146 \ncaron \napostrophe \Eng 
-	\eng \omacron \obreve \ohungarumlaut \OE \oe \racute \uni0157 \rcaron \sacute 
-	\scircumflex \scedilla \scaron \uni0163 \tcaron \Tbar \tbar \utilde \umacron 
-	\ubreve \uring \uhungarumlaut \uogonek \wcircumflex \ycircumflex \zacute 
-	\zdotaccent \zcaron \longs \uni0186 \uni0190 \florin \uni0196 \uni01A9 \uni01CE 
-	\uni01D0 \uni01D2 \uni01D4 \uni01DD \uni01E2 \uni01E3 \gcaron \uni01E9 \uni01F0 
-	\uni01F5 \uni01F9 \Aringacute \aringacute \AEacute \aeacute \Oslashacute 
-	\oslashacute \uni0219 \uni021B \uni021F \uni0227 \uni0229 \uni022F \uni0233 
-	\uni0237 \uni0250 \uni0251 \uni0252 \uni0254 \uni0258 \uni0259 \uni025B \uni025C 
-	\uni0269 \uni026B \uni0283 \circumflex \caron \breve \dotaccent \ring \ogonek 
-	\tilde \hungarumlaut \uni0376 \uni0377 \uni037B \uni037C \uni037D \uni037E 
-	\uni037F \Alphatonos \anoteleia \Epsilontonos \Etatonos \Iotatonos 
-	\Omicrontonos \Upsilontonos \Omegatonos \iotadieresistonos \Alpha \Beta \Gamma 
-	\uni0394 \Epsilon \Zeta \Eta \Theta \Iota \Kappa \Lambda \Mu \Nu \Xi \Omicron \Pi 
-	\Rho \Sigma \Tau \Upsilon \Phi \Chi \Psi \uni03A9 \Iotadieresis \Upsilondieresis 
-	\alphatonos \epsilontonos \etatonos \iotatonos \upsilondieresistonos \alpha 
-	\beta \gamma \delta \epsilon \zeta \eta \theta \iota \kappa \lambda \uni03BC \nu \xi 
-	\omicron \pi \rho \uni03C2 \sigma \tau \upsilon \phi \chi \psi \omega \iotadieresis 
-	\upsilondieresis \omicrontonos \upsilontonos \omegatonos \uni03D5 \uni03D6 
-	\uni03DC \uni03DD \uni03F1 \uni03F2 \uni03F3 \uni03F4 \uni03F5 \uni03F6 \uni03F7 
-	\uni03F8 \uni03F9 \uni03FC \uni03FD \uni03FE \uni03FF \uni0400 \uni0401 \uni0402 
-	\uni0403 \uni0404 \uni0405 \uni0406 \uni0407 \uni0408 \uni040C \uni040D \uni040E 
-	\uni040F \uni0410 \uni0411 \uni0412 \uni0413 \uni0414 \uni0415 \uni0416 \uni0417 
-	\uni0418 \uni0419 \uni041A \uni041B \uni041C \uni041D \uni041E \uni041F \uni0420 
-	\uni0421 \uni0422 \uni0423 \uni0424 \uni0425 \uni0426 \uni0427 \uni0428 \uni0429 
-	\uni042A \uni042B \uni042C \uni042D \uni042E \uni042F \uni0430 \uni0431 \uni0432 
-	\uni0433 \uni0434 \uni0435 \uni0436 \uni0437 \uni0438 \uni0439 \uni043A \uni043B 
-	\uni043C \uni043D \uni043E \uni043F \uni0440 \uni0441 \uni0442 \uni0443 \uni0444 
-	\uni0445 \uni0446 \uni0447 \uni0448 \uni0449 \uni044A \uni044B \uni044C \uni044D 
-	\uni044E \uni044F \uni0450 \uni0451 \uni0453 \uni0454 \uni0455 \uni0456 \uni0457 
-	\uni0458 \uni045E \uni1435 \uni1448 \uni1E20 \wgrave \wacute \wdieresis \uni1E9E 
-	\uni1EAC \uni1EBD \ygrave \uni1EF9 \endash \emdash \uni2015 \uni2016 
-	\underscoredbl \quoteleft \quoteright \quotesinglbase \quotereversed 
-	\quotedblleft \quotedblright \quotedblbase \uni201F \dagger \daggerdbl \bullet 
-	\ellipsis \perthousand \guilsinglleft \guilsinglright \exclamdbl \uni203D 
-	\uni203F \fraction \uni2070 \uni2071 \uni2072 \uni2073 \uni2074 \uni2075 
-	\uni2076 \uni2077 \uni2078 \uni2079 \uni207A \uni207B \uni207C \uni207D \uni207E 
-	\uni2080 \uni2081 \uni2082 \uni2083 \uni2084 \uni2085 \uni2086 \uni2087 \uni2088 
-	\uni2089 \uni208A \uni208B \uni208C \uni208D \uni208E \peseta \Euro \trademark 
-	\arrowleft \arrowup \arrowright \arrowdown \arrowboth \arrowupdn \uni2196 
-	\uni2197 \uni2198 \uni2199 \uni21A9 \uni21B6 \uni21B7 \arrowdblleft \uni21E7 
-	\partialdiff \existential \uni2204 \emptyset \uni2206 \gradient \element 
-	\notelement \uni220A \suchthat \uni220C \uni220D \uni220E \product \uni2210 
-	\summation \minus \uni2213 \uni2214 \uni2215 \uni2216 \asteriskmath \uni2218 
-	\uni2219 \radical \uni221B \uni221C \infinity \uni2223 \uni2224 \uni2225 
-	\uni2226 \logicaland \logicalor \intersection \union \integral \because 
-	\similar \uni223E \approxequal \uni2249 \uni224D \notequal \equivalence 
-	\uni2262 \uni2263 \lessequal \greaterequal \propersubset \propersuperset 
-	\reflexsubset \reflexsuperset \uni228F \uni2290 \uni2291 \uni2292 \uni2294 
-	\circleplus \uni2296 \circlemultiply \uni2298 \uni2299 \uni229A \uni229B 
-	\uni229D \uni22A2 \uni22A3 \uni22A4 \uni22A5 \uni22B8 \uni22BB \uni22BC \uni22BD 
-	\uni22C4 \dotmath \uni22C6 \uni22C8 \uni22D4 \uni2308 \uni2309 \uni230A \uni230B 
-	\uni231C \uni2326 \uni232B \uni2336 \uni2337 \uni2338 \uni2339 \uni233A \uni233B 
-	\uni233C \uni233D \uni233E \uni233F \uni2340 \uni2341 \uni2342 \uni2343 \uni2344 
-	\uni2345 \uni2346 \uni2347 \uni2348 \uni2349 \uni234A \uni234B \uni234C \uni234D 
-	\uni234E \uni234F \uni2350 \uni2351 \uni2352 \uni2353 \uni2354 \uni2355 \uni2356 
-	\uni2357 \uni2358 \uni2359 \uni235A \uni235B \uni235C \uni235D \uni235E \uni235F 
-	\uni2360 \uni2361 \uni2362 \uni2363 \uni2364 \uni2365 \uni2366 \uni2367 \uni2368 
-	\uni2369 \uni236A \uni236B \uni236C \uni236D \uni236E \uni236F \uni2370 \uni2371 
-	\uni2372 \uni2373 \uni2374 \uni2375 \uni2376 \uni2377 \uni2378 \uni2379 \uni237A 
-	\uni2389 \uni238A \uni2395 \uni23B6 \uni23CE \uni244A \uni24B6 \uni24B7 \uni24B8 
-	\uni24B9 \uni24BA \uni24BB \uni24BC \uni24BD \uni24BE \uni24BF \uni24C0 \uni24C1 
-	\uni24C2 \uni24C3 \uni24C4 \uni24C5 \uni24C6 \uni24C7 \uni24C8 \uni24C9 \uni24CA 
-	\uni24CB \uni24CC \uni24CD \uni24CE \uni24CF \uni24D0 \uni24D1 \uni24D2 \uni24D3 
-	\uni24D4 \uni24D5 \uni24D6 \uni24D7 \uni24D8 \uni24D9 \uni24DA \uni24DB \uni24DC 
-	\uni24DD \uni24DE \uni24DF \uni24E0 \uni24E1 \uni24E2 \uni24E3 \uni24E4 \uni24E5 
-	\uni24E6 \uni24E7 \uni24E8 \uni24E9 \uni2500 \uni2501 \uni2502 \uni2503 \uni2506 
-	\uni250A \uni250C \uni250D \uni250E \uni250F \uni2510 \uni2511 \uni2512 \uni2513 
-	\uni2514 \uni2515 \uni2516 \uni2517 \uni2518 \uni2519 \uni251A \uni251B \uni251C 
-	\uni251D \uni251E \uni251F \uni2520 \uni2521 \uni2522 \uni2523 \uni2524 \uni2525 
-	\uni2526 \uni2527 \uni2528 \uni2529 \uni252A \uni252B \uni252C \uni252D \uni252E 
-	\uni252F \uni2530 \uni2531 \uni2532 \uni2533 \uni2534 \uni2535 \uni2536 \uni2537 
-	\uni2538 \uni2539 \uni253A \uni253B \uni253C \uni253D \uni253E \uni253F \uni2540 
-	\uni2541 \uni2542 \uni2543 \uni2544 \uni2545 \uni2546 \uni2547 \uni2548 \uni2549 
-	\uni254A \uni254B \uni254E \uni2550 \uni2551 \uni2554 \uni2557 \uni255A \uni255D 
-	\uni255E \uni255F \uni2560 \uni2561 \uni2562 \uni2563 \uni2564 \uni2565 \uni2566 
-	\uni2567 \uni2568 \uni2569 \uni256A \uni256B \uni256C \uni2574 \uni2575 \uni2576 
-	\uni2577 \uni2578 \uni2579 \uni257A \uni257B \uni257C \uni257D \uni257E \uni257F 
-	\upblock \uni2581 \uni2582 \uni2583 \dnblock \uni2585 \uni2586 \uni2587 \block 
-	\uni2589 \uni258A \uni258B \lfblock \uni258D \uni258E \uni258F \rtblock \ltshade 
-	\shade \dkshade \uni2594 \uni2595 \uni25AF \triagup \triagdn \uni25C7 \lozenge 
-	\circle \uni25CE \openbullet \uni25EF \uni25F4 \uni25F5 \uni25F6 \uni25F7 
-	\female \male \uni2654 \uni2655 \uni2656 \uni2657 \uni2658 \uni2659 \uni265A 
-	\uni265B \uni265C \uni265D \uni265E \uni265F \spade \uni2661 \uni2662 \club 
-	\uni2664 \heart \diamond \uni2667 \uni2687 \uni27A5 \uni27C3 \uni27C4 \uni27DC 
-	\uni27E6 \uni27E7 \uni27E8 \uni27E9 \uni294A \uni294C \uni2983 \uni2984 \uni2985 
-	\uni2986 \uni29F5 \uni2AFD \uni2B2B \uniFFFD \CR \uni004A0301 \uni006A0301 
-	\g.001 \uni0406.001 \uni044F.001 \u1D53D \u1D53E \uni211D \u1D54A \u1D54E 
-	\u1D54F \u1D557 \u1D558 \u1D563 \u1D564 \u1D568 \u1D569 \section.001 
+	\germandbls \ae \eth \divide \oslash \thorn \dcaron \Dcroat \dcroat \dotlessi \IJ 
+	\ij \kgreenlandic \Lcaron \lcaron \Ldot \ldot \Lslash \lslash \napostrophe \Eng 
+	\eng \OE \oe \Tbar \tbar \longs \uni0186 \uni0190 \florin \uni0196 \uni01A9 
+	\uni01DD \uni01E2 \uni01E3 \Aringacute \aringacute \AEacute \aeacute 
+	\Oslashacute \oslashacute \uni0237 \uni0250 \uni0251 \uni0252 \uni0254 \uni0258 
+	\uni0259 \uni025B \uni025C \uni0269 \uni026B \uni0283 \circumflex \caron \breve 
+	\dotaccent \ring \ogonek \tilde \hungarumlaut \uni0376 \uni0377 \uni037B 
+	\uni037C \uni037D \uni037E \uni037F \Alphatonos \anoteleia \Epsilontonos 
+	\Etatonos \Iotatonos \Omicrontonos \Upsilontonos \Omegatonos 
+	\iotadieresistonos \Alpha \Beta \Gamma \uni0394 \Epsilon \Zeta \Eta \Theta \Iota 
+	\Kappa \Lambda \Mu \Nu \Xi \Omicron \Pi \Rho \Sigma \Tau \Upsilon \Phi \Chi \Psi 
+	\uni03A9 \Iotadieresis \Upsilondieresis \alphatonos \epsilontonos \etatonos 
+	\iotatonos \upsilondieresistonos \alpha \beta \gamma \delta \epsilon \zeta \eta 
+	\theta \iota \kappa \lambda \uni03BC \nu \xi \omicron \pi \rho \uni03C2 \sigma \tau 
+	\upsilon \phi \chi \psi \omega \iotadieresis \upsilondieresis \omicrontonos 
+	\upsilontonos \omegatonos \uni03D5 \uni03D6 \uni03DC \uni03DD \uni03F1 \uni03F2 
+	\uni03F3 \uni03F4 \uni03F5 \uni03F6 \uni03F7 \uni03F8 \uni03F9 \uni03FC \uni03FD 
+	\uni03FE \uni03FF \uni0400 \uni0401 \uni0402 \uni0403 \uni0404 \uni0405 \uni0406 
+	\uni0407 \uni0408 \uni040C \uni040D \uni040E \uni040F \uni0410 \uni0411 \uni0412 
+	\uni0413 \uni0414 \uni0415 \uni0416 \uni0417 \uni0418 \uni0419 \uni041A \uni041B 
+	\uni041C \uni041D \uni041E \uni041F \uni0420 \uni0421 \uni0422 \uni0423 \uni0424 
+	\uni0425 \uni0426 \uni0427 \uni0428 \uni0429 \uni042A \uni042B \uni042C \uni042D 
+	\uni042E \uni042F \uni0430 \uni0431 \uni0432 \uni0433 \uni0434 \uni0435 \uni0436 
+	\uni0437 \uni0438 \uni0439 \uni043A \uni043B \uni043C \uni043D \uni043E \uni043F 
+	\uni0440 \uni0441 \uni0442 \uni0443 \uni0444 \uni0445 \uni0446 \uni0447 \uni0448 
+	\uni0449 \uni044A \uni044B \uni044C \uni044D \uni044E \uni044F \uni0450 \uni0451 
+	\uni0453 \uni0454 \uni0455 \uni0456 \uni0457 \uni0458 \uni045E \uni1435 \uni1448 
+	\uni1E20 \wgrave \wacute \wdieresis \uni1E9E \uni1EAC \uni1EBD \ygrave \uni1EF9 
+	\endash \emdash \uni2015 \uni2016 \underscoredbl \quoteleft \quoteright 
+	\quotesinglbase \quotereversed \quotedblleft \quotedblright \quotedblbase 
+	\uni201F \dagger \daggerdbl \bullet \ellipsis \perthousand \guilsinglleft 
+	\guilsinglright \exclamdbl \uni203D \uni203F \fraction \uni2070 \uni2071 
+	\uni2072 \uni2073 \uni2074 \uni2075 \uni2076 \uni2077 \uni2078 \uni2079 \uni207A 
+	\uni207B \uni207C \uni207D \uni207E \uni2080 \uni2081 \uni2082 \uni2083 \uni2084 
+	\uni2085 \uni2086 \uni2087 \uni2088 \uni2089 \uni208A \uni208B \uni208C \uni208D 
+	\uni208E \peseta \Euro \trademark \arrowleft \arrowup \arrowright \arrowdown 
+	\arrowboth \arrowupdn \uni2196 \uni2197 \uni2198 \uni2199 \uni21A9 \uni21B6 
+	\uni21B7 \arrowdblleft \uni21E7 \partialdiff \existential \uni2204 \emptyset 
+	\uni2206 \gradient \element \notelement \uni220A \suchthat \uni220C \uni220D 
+	\uni220E \product \uni2210 \summation \minus \uni2213 \uni2214 \uni2215 \uni2216 
+	\asteriskmath \uni2218 \uni2219 \radical \uni221B \uni221C \infinity \uni2223 
+	\uni2224 \uni2225 \uni2226 \logicaland \logicalor \intersection \union 
+	\integral \because \similar \uni223E \approxequal \uni2249 \uni224D \notequal 
+	\equivalence \uni2262 \uni2263 \lessequal \greaterequal \propersubset 
+	\propersuperset \reflexsubset \reflexsuperset \uni228F \uni2290 \uni2291 
+	\uni2292 \uni2294 \circleplus \uni2296 \circlemultiply \uni2298 \uni2299 
+	\uni229A \uni229B \uni229D \uni22A2 \uni22A3 \uni22A4 \uni22A5 \uni22B8 \uni22BB 
+	\uni22BC \uni22BD \uni22C4 \dotmath \uni22C6 \uni22C8 \uni22D4 \uni2308 \uni2309 
+	\uni230A \uni230B \uni231C \uni2326 \uni232B \uni2336 \uni2337 \uni2338 \uni2339 
+	\uni233A \uni233B \uni233C \uni233D \uni233E \uni233F \uni2340 \uni2341 \uni2342 
+	\uni2343 \uni2344 \uni2345 \uni2346 \uni2347 \uni2348 \uni2349 \uni234A \uni234B 
+	\uni234C \uni234D \uni234E \uni234F \uni2350 \uni2351 \uni2352 \uni2353 \uni2354 
+	\uni2355 \uni2356 \uni2357 \uni2358 \uni2359 \uni235A \uni235B \uni235C \uni235D 
+	\uni235E \uni235F \uni2360 \uni2361 \uni2362 \uni2363 \uni2364 \uni2365 \uni2366 
+	\uni2367 \uni2368 \uni2369 \uni236A \uni236B \uni236C \uni236D \uni236E \uni236F 
+	\uni2370 \uni2371 \uni2372 \uni2373 \uni2374 \uni2375 \uni2376 \uni2377 \uni2378 
+	\uni2379 \uni237A \uni2389 \uni238A \uni2395 \uni23B6 \uni23CE \uni244A \uni24B6 
+	\uni24B7 \uni24B8 \uni24B9 \uni24BA \uni24BB \uni24BC \uni24BD \uni24BE \uni24BF 
+	\uni24C0 \uni24C1 \uni24C2 \uni24C3 \uni24C4 \uni24C5 \uni24C6 \uni24C7 \uni24C8 
+	\uni24C9 \uni24CA \uni24CB \uni24CC \uni24CD \uni24CE \uni24CF \uni24D0 \uni24D1 
+	\uni24D2 \uni24D3 \uni24D4 \uni24D5 \uni24D6 \uni24D7 \uni24D8 \uni24D9 \uni24DA 
+	\uni24DB \uni24DC \uni24DD \uni24DE \uni24DF \uni24E0 \uni24E1 \uni24E2 \uni24E3 
+	\uni24E4 \uni24E5 \uni24E6 \uni24E7 \uni24E8 \uni24E9 \uni2500 \uni2501 \uni2502 
+	\uni2503 \uni2506 \uni250A \uni250C \uni250D \uni250E \uni250F \uni2510 \uni2511 
+	\uni2512 \uni2513 \uni2514 \uni2515 \uni2516 \uni2517 \uni2518 \uni2519 \uni251A 
+	\uni251B \uni251C \uni251D \uni251E \uni251F \uni2520 \uni2521 \uni2522 \uni2523 
+	\uni2524 \uni2525 \uni2526 \uni2527 \uni2528 \uni2529 \uni252A \uni252B \uni252C 
+	\uni252D \uni252E \uni252F \uni2530 \uni2531 \uni2532 \uni2533 \uni2534 \uni2535 
+	\uni2536 \uni2537 \uni2538 \uni2539 \uni253A \uni253B \uni253C \uni253D \uni253E 
+	\uni253F \uni2540 \uni2541 \uni2542 \uni2543 \uni2544 \uni2545 \uni2546 \uni2547 
+	\uni2548 \uni2549 \uni254A \uni254B \uni254E \uni2550 \uni2551 \uni2554 \uni2557 
+	\uni255A \uni255D \uni255E \uni255F \uni2560 \uni2561 \uni2562 \uni2563 \uni2564 
+	\uni2565 \uni2566 \uni2567 \uni2568 \uni2569 \uni256A \uni256B \uni256C \uni2574 
+	\uni2575 \uni2576 \uni2577 \uni2578 \uni2579 \uni257A \uni257B \uni257C \uni257D 
+	\uni257E \uni257F \upblock \uni2581 \uni2582 \uni2583 \dnblock \uni2585 \uni2586 
+	\uni2587 \block \uni2589 \uni258A \uni258B \lfblock \uni258D \uni258E \uni258F 
+	\rtblock \ltshade \shade \dkshade \uni2594 \uni2595 \uni25AF \triagup \triagdn 
+	\uni25C7 \lozenge \circle \uni25CE \openbullet \uni25EF \uni25F4 \uni25F5 
+	\uni25F6 \uni25F7 \female \male \uni2654 \uni2655 \uni2656 \uni2657 \uni2658 
+	\uni2659 \uni265A \uni265B \uni265C \uni265D \uni265E \uni265F \spade \uni2661 
+	\uni2662 \club \uni2664 \heart \diamond \uni2667 \uni2687 \uni27A5 \uni27C3 
+	\uni27C4 \uni27DC \uni27E6 \uni27E7 \uni27E8 \uni27E9 \uni294A \uni294C \uni2983 
+	\uni2984 \uni2985 \uni2986 \uni29F5 \uni2AFD \uni2B2B \uniFFFD \CR \uni004A0301 
+	\uni006A0301 \g.001 \uni0406.001 \uni044F.001 \u1D53D \u1D53E \uni211D \u1D54A 
+	\u1D54E \u1D54F \u1D557 \u1D558 \u1D563 \u1D564 \u1D568 \u1D569 \section.001 
 	\asciicircum.001 \percent.001 \Ccommaaccent \Tcommaaccent1 \ccommaaccent 
 	\uni2102 \uni210D \uni2115 \uni2119 \uni211A \uni2124 \u1D538 \u1D539 \u1D53B 
 	\u1D53C \u1D540 \u1D541 \u1D542 \u1D543 \u1D544 \u1D546 \u1D54B \u1D54C \u1D54D 
